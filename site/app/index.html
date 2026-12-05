@@ -217,6 +217,21 @@ a{color:var(--br2)}
 .ex-linha.atual{outline:1.5px solid var(--br)}
 .inp.hora{width:120px;padding:8px 10px;font-size:16px}
 .tabbar button span{font-size:10.5px}
+/* ---------- trilhas (capas estilo Netflix) ---------- */
+.capas{display:flex;gap:12px;overflow-x:auto;scroll-snap-type:x mandatory;margin:18px -18px 14px;padding:4px 18px 10px;scrollbar-width:none;-webkit-overflow-scrolling:touch}
+.capas::-webkit-scrollbar{display:none}
+.capa{position:relative;flex:0 0 58%;max-width:230px;aspect-ratio:2/3;scroll-snap-align:start;border-radius:20px;border:2px solid var(--bd);overflow:hidden;padding:0;text-align:left;color:var(--tx);background:#121215;display:flex;flex-direction:column;transition:transform .2s,border-color .2s;cursor:pointer}
+.capa.on{border-color:var(--c);transform:translateY(-3px);box-shadow:0 14px 34px #0009}
+.capa-palco{flex:1;display:flex;align-items:center;justify-content:center;padding:28px 8px 0}
+.capa-palco .boneco{width:100%}
+.capa-txt{padding:12px 14px 14px;background:linear-gradient(180deg,transparent,#000c 40%)}
+.capa-txt small{display:block;color:var(--c);font-size:11px;font-weight:800;letter-spacing:.3px;line-height:1.25}
+.capa-txt b{display:block;font-family:var(--fd);font-weight:400;text-transform:uppercase;font-size:22px;line-height:1.02;margin-top:4px}
+.capa-tag{position:absolute;top:10px;left:10px;z-index:2;background:var(--br);color:#160703;font-size:10.5px;font-weight:900;letter-spacing:1px;border-radius:99px;padding:3px 9px}
+.capa-tag.atual{left:auto;right:10px;background:var(--li);color:#141a03}
+.capa-det .h2{margin:4px 0 6px}
+.aviso-trilha{background:#2A200B;border:1px solid #FFC53D55;color:#FFD875;border-radius:14px;padding:10px 12px;font-size:13.5px;margin:12px 0 0}
+.trilhas-tela{padding-bottom:40px}
 </style></head><body><div id="root"></div>
 <script>/**
  * @license React
@@ -1111,7 +1126,29 @@ function(a,b,c){if(!Vd(b))throw Error(n(200));return Wd(null,a,b,!1,c)};Q.unmoun
 
   var FRASES = ['Cada repetição bem feita conta mais que dez feitas de qualquer jeito.', 'Postura não é força de vontade. É músculo treinado.', 'Hoje é 1%. Em 30 dias é outra pessoa no espelho.', 'Glúteo forte, lombar agradece.', 'Feito é melhor que perfeito. Só não pula o dia.', 'Você não precisa de motivação. Precisa de 20 minutos.', 'Constância bate intensidade. Sempre.', 'O corpo responde ao que você repete.'];
 
-  root.XZData = { EX: EX, SEMANAS: SEMANAS, TREINOS: TREINOS, DIAS: DIAS, BLOCO_NOME: BLOCO_NOME, FRASES: FRASES };
+  // ---------- TRILHAS (mesmo método, dose diferente) ----------
+  // extraA_C / extraB_D: +1 série no movimento principal desses treinos a partir da semana 2
+  var TRILHAS = [
+    { id: 'postura', nome: 'Postura & Dor', curto: 'Postura', para: 'Para quem tem dor e má postura', cor: '#9FD4FF', ex: 'wall_slide', obj: 'postura',
+      txt: 'A trilha original. Mobilidade, core e correção para destravar o corpo com segurança.',
+      dose: ['2 → 3 séries no principal', 'Descanso de 75 s na academia', 'Correção em todo treino'] },
+    { id: 'gluteo', nome: 'Glúteo & Hipertrofia', curto: 'Glúteo', para: 'Para ganhar forma e massa', cor: '#FF5A36', ex: 'hip_thrust', obj: 'gluteo', extraA_C: true,
+      txt: 'Mais volume onde importa. A partir da semana 2, o principal dos dias de glúteo e pernas sobe para 4 séries.',
+      dose: ['4 séries no principal (dias de glúteo)', 'Descanso de 75 s na academia', 'Bi-set, rest-pause e drop-set'],
+      aviso: 'O app não inclui plano alimentar. Hipertrofia também depende de comer bem: alinhe com um nutricionista.' },
+    { id: 'homens', nome: 'Homens — Força & Postura', curto: 'Homens', tag: 'NOVO', para: 'Para homem que quer força, peito e costas', cor: '#7FB2FF', ex: 'remada_curvada', obj: 'forca', extraB_D: true,
+      txt: 'O equivalente da trilha de glúteo, para homens. +1 série no principal dos treinos de parte de cima e corpo todo, sem abrir mão da postura.',
+      dose: ['4 séries nos treinos B e D', 'Dias de glúteo e pernas iguais', 'Descanso de 75 s na academia'] },
+    { id: 'sessenta', nome: '60+ Mobilidade & Força', curto: '60+', para: 'Para 60+, ritmo mais leve', cor: '#3DDC97', ex: 'agach_cadeira', obj: 'funcional', leve60: true,
+      txt: 'Progressão lenta, sem saltos e sem potência. Equilíbrio e força para o dia a dia, com mais descanso entre as séries.',
+      dose: ['2 séries no principal', 'Descanso de 90 s na academia', 'Sem potência na semana 4'] },
+    { id: 'hyrox', nome: 'Base Hyrox', curto: 'Hyrox', para: 'Para condicionamento e base de atleta', cor: '#FFC53D', ex: 'step_up', obj: 'condic', hyrox: true,
+      txt: 'Força + intervalos. Bloco “Intervalos base Hyrox” nos dias de força e descanso mais curto a partir da semana 2.',
+      dose: ['3 séries + intervalos', 'Descanso de 65 s na academia', 'Intervalos nos 4 treinos de força'],
+      aviso: 'É base, não preparação completa de prova: o app não tem sled, wall ball nem corrida de prova.' }
+  ];
+
+  root.XZData = { EX: EX, SEMANAS: SEMANAS, TREINOS: TREINOS, DIAS: DIAS, BLOCO_NOME: BLOCO_NOME, FRASES: FRASES, TRILHAS: TRILHAS };
   if (typeof module !== 'undefined') module.exports = root.XZData;
 })(typeof window !== 'undefined' ? window : globalThis);
 </script>
@@ -1129,7 +1166,9 @@ function(a,b,c){if(!Vd(b))throw Error(n(200));return Wd(null,a,b,!1,c)};Q.unmoun
 
   var h = React.createElement, html = htm.bind(h);
   var useState = React.useState, useEffect = React.useEffect, useRef = React.useRef, useMemo = React.useMemo;
-  var D = window.XZData, EX = D.EX, SEMANAS = D.SEMANAS, TREINOS = D.TREINOS, DIAS = D.DIAS;
+  var D = window.XZData, EX = D.EX, SEMANAS = D.SEMANAS, TREINOS = D.TREINOS, DIAS = D.DIAS, TRILHAS = D.TRILHAS;
+  function trilhaDe(st) { var id = st && st.trilha; for (var i = 0; i < TRILHAS.length; i++) if (TRILHAS[i].id === id) return TRILHAS[i]; return TRILHAS[0]; }
+  function ele(st) { return st && st.trilha === 'homens'; }
   var KEY = 'xzero30d_v1';
 
   // ---------- utilidades ----------
@@ -1146,7 +1185,7 @@ function(a,b,c){if(!Vd(b))throw Error(n(200));return Wd(null,a,b,!1,c)};Q.unmoun
   function r05(v) { return Math.round(v * 2) / 2; }
   function nomeEx(it) { return it.nome || (EX[it.id] && EX[it.id].nome) || ''; }
 
-  var PADRAO = { v: 1, acesso: false, nome: '', idade: null, objetivo: '', emagrecer: false, local: '', equip: [], nivel: 0, niveis: {}, potencia: false, potNivel: 1, tipoTeste: 'completo',
+  var PADRAO = { v: 1, acesso: false, nome: '', idade: null, trilha: '', objetivo: '', emagrecer: false, local: '', equip: [], nivel: 0, niveis: {}, potencia: false, potNivel: 1, tipoTeste: 'completo',
     teste: { ini: null, fim: null }, dor: [], prio: [], dias: {}, log: {}, facil: {}, extra: {}, medidas: [], som: true, vib: true, conq: {}, criado: null };
   function novoEstado() { var s = JSON.parse(JSON.stringify(PADRAO)); s.criado = hojeISO(); return s; }
   function carregar() {
@@ -1226,10 +1265,24 @@ function(a,b,c){if(!Vd(b))throw Error(n(200));return Wd(null,a,b,!1,c)};Q.unmoun
     return null;
   }
 
+  // ---------- dose da trilha (mesmo método, dose diferente) ----------
+  // retorna a semana ajustada para a trilha e o tipo de treino
+  function semTrilha(sem, st, tipo) {
+    var t = trilhaDe(st), s = Object.assign({}, sem);
+    if (t.leve60) {
+      s.series = Math.min(s.series, 2); s.desc = Math.max(s.desc + 15, 60); s.descAc = Math.max(s.descAc + 15, 90);
+      if (s.n >= 3) { s.nivel = 0; s.reps = SEMANAS[1].reps; s.repsAc = SEMANAS[1].repsAc; s.rir = '2–3'; }
+    }
+    if (t.hyrox && s.n >= 2) { s.desc = Math.max(30, s.desc - 10); s.descAc = Math.max(45, s.descAc - 10); }
+    if (s.n >= 2 && ((t.extraA_C && (tipo === 'A' || tipo === 'C')) || (t.extraB_D && (tipo === 'B' || tipo === 'D')))) { s.series = s.series + 1; s.extra = true; }
+    return s;
+  }
+
   // ---------- plano do dia ----------
   function planoDia(n, st, opts) {
     opts = opts || {};
-    var dia = DIAS[n - 1], sem = SEMANAS[dia.semana - 1], tr = opts.troca ? TREINOS.P : TREINOS[dia.tipo];
+    var dia = DIAS[n - 1], tr = opts.troca ? TREINOS.P : TREINOS[dia.tipo], trilha = trilhaDe(st);
+    var sem = semTrilha(SEMANAS[dia.semana - 1], st, opts.troca ? 'P' : dia.tipo);
     var acad = st.local === 'academia', prio = st.prio || [], dor = st.dor || [], cardioRisco = dor.indexOf('cardio') >= 0;
     var forca = !tr.ativo && !tr.descanso && !tr.teste;
     var tipo = opts.troca ? 'P' : dia.tipo;
@@ -1267,13 +1320,18 @@ function(a,b,c){if(!Vd(b))throw Error(n(200));return Wd(null,a,b,!1,c)};Q.unmoun
     }
     if (dor.indexOf('ombro') >= 0) blocos.forEach(function (b) { b.ex = b.ex.map(function (id) { return (id === 'desenvolvimento' || id === 'elevacao_lateral') ? 'ytw' : id; }); });
     // 3) potência na semana 4 (só com step-down/agachamento verde e sem dor)
-    if (forca && sem.n === 4 && st.potencia && !opts.leve && (tipo === 'A' || tipo === 'C' || tipo === 'D')) {
+    if (forca && sem.n === 4 && st.potencia && !trilha.leve60 && !opts.leve && (tipo === 'A' || tipo === 'C' || tipo === 'D')) {
       var pot = tipo === 'A' ? (st.potNivel === 2 ? 'salto_aterrissagem' : 'levantar_rapido') : tipo === 'C' ? 'step_up_rapido' : 'flexao_explosiva';
       blocos.splice(idx('principal'), 0, { b: 'potencia', ex: [pot] });
     }
     // 4) cardio (Módulo Aeróbico)
     var cardioItens = [];
-    if (forca && st.emagrecer) cardioItens.push({ id: 'caminhada', nome: (dor.indexOf('joelho') >= 0 ? 'Cardio baixo impacto (bike, elíptico ou caminhada inclinada)' : 'Cardio contínuo'), seg: [10, 12, 15, 15][sem.n - 1] * 60, zona: 'Z2' });
+    if (forca && trilha.hyrox) {
+      var w = sem.n - 1;
+      if (cardioRisco) cardioItens.push({ id: 'caminhada', nome: 'Cardio contínuo (base aeróbica)', seg: [10, 12, 15, 15][w] * 60, zona: 'Z2' });
+      else cardioItens.push({ id: 'caminhada', nome: 'Intervalos base Hyrox', seg: [30, 40, 45, 45][w], series: [5, 6, 8, 8][w], desc: [90, 80, 75, 75][w], zona: 'Z4', restLbl: 'ritmo leve (Z2)',
+        metodo: (acad ? 'Remo, bike, ski ou corrida na esteira' : 'Corrida no lugar, polichinelo ou burpee sem salto') + ': ' + [30, 40, 45, 45][w] + ' s forte (RPE 7–8) e ' + [90, 80, 75, 75][w] + ' s leve, ' + [5, 6, 8, 8][w] + ' vezes.' });
+    } else if (forca && st.emagrecer) cardioItens.push({ id: 'caminhada', nome: (dor.indexOf('joelho') >= 0 ? 'Cardio baixo impacto (bike, elíptico ou caminhada inclinada)' : 'Cardio contínuo'), seg: [10, 12, 15, 15][sem.n - 1] * 60, zona: 'Z2' });
     if (tipo === 'L') {
       if (st.emagrecer && sem.n >= 3 && !cardioRisco) {
         cardioItens.push({ id: 'caminhada', nome: 'Intervalado leve', seg: 60, series: 6, desc: 120, zona: 'Z3', restLbl: 'ritmo leve (Z2)', metodo: '1 min mais forte (RPE 6–7) e 2 min leve, 6 vezes.' });
@@ -1305,10 +1363,11 @@ function(a,b,c){if(!Vd(b))throw Error(n(200));return Wd(null,a,b,!1,c)};Q.unmoun
           it.series = sem.series; it.desc = e.lado && !acad ? Math.max(30, descBase - 20) : descBase; it.rir = sem.rir;
           if (e.tipo === 'tempo') it.seg = [30, 40, 45, 50][sem.n - 1]; else it.alvo = acad && e.carga ? sem.repsAc : sem.reps;
           var ultimo = k === principais - 1;
-          if (sem.n === 2 && k === principais - 2 && !opts.leve) it.biset = true;
-          if (sem.n === 3 && ultimo && !opts.leve) it.metodo = acad && e.carga ? 'Rest-pause na última série: chegou perto da falha, descanse 15 s e faça mais 2–4 repetições.' : 'Última série com pausa de 2 s na posição mais difícil.';
-          if (sem.n === 4 && ultimo && !opts.leve) it.metodo = acad && e.carga ? 'Drop-set na última série: ao terminar, tire ~25% do peso e faça mais repetições sem descanso.' : 'Última série: vá até sobrar 1 repetição e segure 15 s na posição mais difícil.';
-          if (sem.n === 3 && id !== resolver(base, SEMANAS[1], st, 'principal') && !it.metodo) it.metodo = 'Variação mais difícil: qualidade antes de velocidade.';
+          if (sem.n === 2 && k === principais - 2 && !opts.leve && !trilha.leve60) it.biset = true;
+          if (sem.extra && k === 0 && !it.metodo) it.metodo = 'Trilha ' + trilha.curto + ': 1 série a mais neste treino.';
+          if (sem.n === 3 && ultimo && !opts.leve) it.metodo = acad && e.carga && !trilha.leve60 ? 'Rest-pause na última série: chegou perto da falha, descanse 15 s e faça mais 2–4 repetições.' : 'Última série com pausa de 2 s na posição mais difícil.';
+          if (sem.n === 4 && ultimo && !opts.leve) it.metodo = acad && e.carga && !trilha.leve60 ? 'Drop-set na última série: ao terminar, tire ~25% do peso e faça mais repetições sem descanso.' : 'Última série: vá até sobrar 1 repetição e segure 15 s na posição mais difícil.';
+          if (sem.n === 3 && id !== resolver(base, semTrilha(SEMANAS[1], st, tipo), st, 'principal') && !it.metodo) it.metodo = 'Variação mais difícil: qualidade antes de velocidade.';
         }
         if (opts.leve && (b.b === 'principal' || b.b === 'core' || b.b === 'ativ')) { it.series = Math.max(1, it.series - 1); it.leve = true; }
         if (it.lado && it.alvo && b.b !== 'potencia') it.alvo += ' cada lado';
@@ -1560,22 +1619,78 @@ function(a,b,c){if(!Vd(b))throw Error(n(200));return Wd(null,a,b,!1,c)};Q.unmoun
     </div>`;
   }
 
+
+  // ---------- TELA/ABA: trilhas (capas estilo Netflix) ----------
+  function Trilhas(props) {
+    var st = props.st, atual = st.trilha || '', inicio = !!props.inicio;
+    var _s = useState(atual || (st.idade >= 60 ? 'sessenta' : TRILHAS[0].id)), sel = _s[0], setSel = _s[1];
+    var _ok = useState(false), trocou = _ok[0], setTrocou = _ok[1];
+    var t = TRILHAS.filter(function (x) { return x.id === sel; })[0] || TRILHAS[0];
+    var feitos = Object.keys(st.dias || {}).filter(function (k) { return st.dias[k] && st.dias[k].feito; }).length;
+    var rowRef = useRef(null);
+    function escolher(id) {
+      setSel(id); setTrocou(false);
+      rolar(id, true);
+    }
+    function rolar(id, suave) {
+      var row = rowRef.current, el = row && row.querySelector('[data-t="' + id + '"]'); if (!el) return;
+      var alvo = el.getBoundingClientRect().left - row.getBoundingClientRect().left + row.scrollLeft - 18;
+      try { row.scrollTo({ left: alvo, behavior: suave ? 'smooth' : 'auto' }); } catch (e) { row.scrollLeft = alvo; }
+    }
+    useEffect(function () { rolar(sel, false); }, []);
+    return html`<div className=${inicio ? 'tela trilhas-tela' : 'aba'}>
+      ${inicio ? html`<${Logo}/>` : null}
+      <p className="eyebrow">${inicio ? 'PASSO 1 DE 3' : 'TRILHAS'}</p>
+      <h1 className="h1">${inicio ? html`Escolha a <span className="laranja">sua trilha.</span>` : html`5 trilhas. <span className="laranja">Um método.</span>`}</h1>
+      <p className="sub esq">Avaliação, correção e progressão são iguais para todas. O que muda é a dose. ${inicio ? 'Dá para trocar depois na aba Trilhas.' : 'Trocar muda só os próximos treinos: nenhum dia feito é apagado.'}</p>
+      <div className="capas" ref=${rowRef} role="listbox" aria-label="Trilhas">
+        ${TRILHAS.map(function (x) {
+          var on = x.id === sel;
+          return html`<button key=${x.id} data-t=${x.id} role="option" aria-selected=${on} className=${'capa' + (on ? ' on' : '')} style=${{ '--c': x.cor, background: 'linear-gradient(170deg,' + x.cor + '57 0%,#121215 62%)' }} onClick=${function () { escolher(x.id); }}>
+            ${x.tag && html`<span className="capa-tag">${x.tag}</span>`}
+            ${x.id === atual && html`<span className="capa-tag atual">ATUAL</span>`}
+            ${!atual && x.id === 'sessenta' && st.idade >= 60 && html`<span className="capa-tag atual">PARA VOCÊ</span>`}
+            <div className="capa-palco"><${Boneco} ex=${x.ex} parado=${!on}/></div>
+            <div className="capa-txt"><small>${x.para}</small><b>${x.nome}</b></div>
+          </button>`;
+        })}
+      </div>
+      <div className="card capa-det" style=${{ borderColor: t.cor + '66' }}>
+        <p className="eyebrow" style=${{ color: t.cor }}>${t.para.toUpperCase()}</p>
+        <h2 className="h2">${t.nome}</h2>
+        <p className="sub esq">${t.txt}</p>
+        <div className="chips">${t.dose.map(function (d) { return html`<span className="chip" key=${d}>${d}</span>`; })}</div>
+        ${t.aviso && html`<p className="aviso-trilha">⚠ ${t.aviso}</p>`}
+        ${inicio ? html`<button className="btn" style=${{ marginTop: '16px' }} onClick=${function () { props.ok(t.id); }}>Começar com ${t.curto} →</button>`
+          : t.id === atual ? html`<p className="aviso-ok" style=${{ marginTop: '14px' }}>✓ Esta é a sua trilha atual.</p>`
+          : trocou ? html`<p className="aviso-ok" style=${{ marginTop: '14px' }}>✓ Trilha trocada. Os próximos treinos já seguem ${t.curto}.</p>`
+          : html`<div style=${{ marginTop: '16px' }}><${Confirma} cls="btn" ok=${function () { props.ok(t.id); setTrocou(true); }}>Trocar para ${t.curto}</${Confirma}>
+              <p className="mini">${feitos ? 'Seus ' + feitos + ' dia(s) feitos continuam salvos. ' : ''}A troca vale a partir do próximo treino.</p></div>`}
+      </div>
+      <div className="card"><p className="eyebrow">O QUE NÃO MUDA</p>
+        <div className="linha-sema"><span>Avaliação primeiro, com semáforo</span><span className="mini">todas</span></div>
+        <div className="linha-sema"><span>Check-in de dor e sono antes do treino</span><span className="mini">todas</span></div>
+        <div className="linha-sema"><span>Base → Ritmo → Força → Fechamento</span><span className="mini">todas</span></div>
+        <div className="linha-sema"><span>Reteste no dia 30</span><span className="mini">todas</span></div></div>
+    </div>`;
+  }
+
   // ---------- TELA: boas-vindas (triagem) ----------
   function BoasVindas(props) {
     var st = props.st;
     var _n = useState(st.nome || ''), nome = _n[0], setNome = _n[1];
     var _i = useState(st.idade || ''), idade = _i[0], setIdade = _i[1];
-    var _o = useState(st.objetivo || ''), obj = _o[0], setObj = _o[1];
+    var _o = useState(st.objetivo || trilhaDe(st).obj || ''), obj = _o[0], setObj = _o[1];
     var _em = useState(!!st.emagrecer), em = _em[0], setEm = _em[1];
     var _l = useState(st.local || ''), local = _l[0], setLocal = _l[1];
     var _q = useState(st.equip || []), eq = _q[0], setEq = _q[1];
-    var OBJ = [['postura', '🧍‍♀️', 'Melhorar a postura', 'ombros para trás, menos dor nas costas'], ['gluteo', '🍑', 'Glúteo e pernas', 'mais firmeza e forma'], ['os2', '⚡', 'Os dois', 'postura e glúteo juntos']];
+    var OBJ = [['postura', '🧍', 'Melhorar a postura', 'ombros para trás, menos dor nas costas'], ['gluteo', '🍑', 'Glúteo e pernas', 'mais firmeza e forma'], ['os2', '⚡', 'Postura e glúteo', 'os dois juntos'], ['forca', '💪', 'Força para homens', 'peito, costas e postura'], ['funcional', '🧓', 'Força para o dia a dia', 'equilíbrio e independência'], ['condic', '🫀', 'Condicionamento', 'fôlego e base de atleta']];
     var EQ = [['band', 'Mini band (elástico)'], ['halter', 'Halteres ou peso (galão, mochila)'], ['rolo', 'Rolo ou bolinha de massagem'], ['elastico', 'Elástico longo (para prender na porta)']];
     function tog(k) { setEq(eq.indexOf(k) >= 0 ? eq.filter(function (x) { return x !== k; }) : eq.concat([k])); }
     var ok = nome.trim() && obj && local && +idade >= 14 && +idade <= 99;
     return html`<div className="tela">
       <${Logo}/>
-      <h1 className="h1">Bem-vinda ao<br/><span className="laranja">seu desafio.</span></h1>
+      <h1 className="h1">${ele(st) ? 'Bem-vindo' : 'Bem-vinda'} ao<br/><span className="laranja">seu desafio.</span></h1>
       <p className="sub esq">Antes de treinar, vamos descobrir onde seu corpo trava. É isso que deixa o plano com a sua cara.</p>
       <label className="lbl">Como posso te chamar?</label>
       <input className="inp" value=${nome} placeholder="Seu nome" onInput=${function (e) { setNome(e.target.value); }}/>
@@ -1716,9 +1831,9 @@ function(a,b,c){if(!Vd(b))throw Error(n(200));return Wd(null,a,b,!1,c)};Q.unmoun
           var t = PRIO_TXT[p] || ['Evoluir com segurança', 'Seu corpo passou bem nos testes. Vamos direto ao treino com progressão.'];
           return html`<div className="card foco" key=${p}><b>${t[0]}</b><p>${t[1]}</p></div>`;
         })}
-        <div className="card foco destaque"><b>Seu nível geral: ${ini.nivel ? 'Intermediária' : 'Base'}</b>
+        <div className="card foco destaque"><b>Seu nível geral: ${ini.nivel ? (ele(st) ? 'Intermediário' : 'Intermediária') : 'Base'}</b>
           <p>${ini.nivel ? 'Você começa nas versões padrão e sobe para as mais difíceis na semana 3.' : 'Você começa nas versões mais fáceis. Na semana 3 o app sobe um degrau sozinho.'}${ini.dor.filter(function (x) { return x !== 'cardio'; }).length ? ' Ajustamos exercícios por causa de dor em: ' + ini.dor.filter(function (x) { return x !== 'cardio'; }).join(', ') + '.' : ''}</p>
-          <p>${ini.potencia ? '✓ Liberada para potência na semana 4 (nível ' + ini.potNivel + ').' : 'Potência fica de fora por enquanto: primeiro estabilidade e controle.'}</p></div>
+          <p>${ini.potencia && !trilhaDe(st).leve60 ? (ele(st) ? '✓ Liberado' : '✓ Liberada') + ' para potência na semana 4 (nível ' + ini.potNivel + ').' : (trilhaDe(st).leve60 ? 'Na trilha 60+ a potência fica de fora: o foco é equilíbrio e força com segurança.' : 'Potência fica de fora por enquanto: primeiro estabilidade e controle.')}</p></div>
         <div className="card"><p className="eyebrow">NÍVEL POR MOVIMENTO</p>
           ${['agach', 'afundo', 'hinge', 'flexao', 'prancha'].map(function (ch) { var id = resolver(CADEIAS[ch][ch === 'agach' || ch === 'hinge' || ch === 'prancha' ? 1 : 0], SEMANAS[0], st, 'principal'); return html`<div className="linha-sema" key=${ch}><span>${NOME_CADEIA[ch]}</span><span className="mini">${EX[id].nome}</span></div>`; })}
         </div>
@@ -1985,7 +2100,7 @@ function(a,b,c){if(!Vd(b))throw Error(n(200));return Wd(null,a,b,!1,c)};Q.unmoun
         : p.tr.teste ? html`<div><${Boneco} ex="teste_agach" cls="hero"/><p className="sub esq">Refaça a avaliação do primeiro dia e veja quanto seu corpo destravou.</p>
             <button className="btn" onClick=${props.reteste}>Fazer o reteste</button></div>`
         : html`<div>
-            <div className="chips"><span className="chip">⏱ ~${p.min} min</span><span className="chip">◈ ${p.nEx} exercícios</span><span className="chip">${st.local === 'academia' ? '🏋️ Academia' : '🏠 Casa'}</span></div>
+            <div className="chips"><span className="chip">⏱ ~${p.min} min</span><span className="chip">◈ ${p.nEx} exercícios</span><span className="chip">${st.local === 'academia' ? '🏋️ Academia' : '🏠 Casa'}</span><span className="chip" style=${{ color: trilhaDe(st).cor }}>◧ ${trilhaDe(st).curto}</span></div>
             <div className="palco hero"><${Boneco} ex=${principal.id}/></div>
             <button className="btn lime" onClick=${function () { destravarAudio(); props.treinar(n); }}>▶ COMEÇAR TREINO</button>
             <button className="link" onClick=${function () { props.ver(n); }}>Ver os exercícios de hoje</button>
@@ -2008,11 +2123,13 @@ function(a,b,c){if(!Vd(b))throw Error(n(200));return Wd(null,a,b,!1,c)};Q.unmoun
     return html`<div className="aba">
       <p className="eyebrow">A JORNADA</p>
       <h1 className="h1">4 semanas.<br/><span className="laranja">Cada uma sobe um degrau.</span></h1>
+      <p className="mini">Doses da sua trilha: <b style=${{ color: trilhaDe(st).cor }}>${trilhaDe(st).nome}</b></p>
       ${SEMANAS.map(function (s) {
         var ds = DIAS.filter(function (d) { return d.semana === s.n; }), f = ds.filter(function (d) { return st.dias[d.dia] && st.dias[d.dia].feito; }).length;
         return html`<div className="card semana" key=${s.n}>
           <small>SEMANA ${s.n} · FASE ${s.fase.toUpperCase()}</small><h3 style=${{ color: s.cor }}>${s.nome}</h3><p>${s.frase}</p>
-          <p className="mini">${s.series} séries · ${st.local === 'academia' ? s.repsAc : s.reps} reps · sobrar ${s.rir} · descanso ${st.local === 'academia' ? s.descAc : s.desc} s</p>
+          ${(function () { var a = semTrilha(s, st, 'A'), b = semTrilha(s, st, 'B'), t = trilhaDe(st), ser = a.series === b.series ? a.series : Math.min(a.series, b.series) + '–' + Math.max(a.series, b.series);
+            return html`<p className="mini">${ser} séries · ${st.local === 'academia' ? a.repsAc : a.reps} reps · sobrar ${a.rir} · descanso ${st.local === 'academia' ? a.descAc : a.desc} s${t.hyrox ? ' · + intervalos' : ''}${t.leve60 && s.n === 4 ? ' · sem potência' : ''}</p>`; })()}
           <div className="prog"><i style=${{ width: (100 * f / ds.length) + '%', background: s.cor }}></i></div>
         </div>`;
       })}
@@ -2099,7 +2216,7 @@ function(a,b,c){if(!Vd(b))throw Error(n(200));return Wd(null,a,b,!1,c)};Q.unmoun
       <div className="card"><p className="eyebrow">AS 7 PARTES DO SEU TREINO</p>
         ${BLOCOS.map(function (b) { return html`<div className="passo" key=${b[0]}><span>${b[0]}</span><div><b>${b[1]}</b><p>${b[2]}</p></div></div>`; })}</div>
       <div className="card"><p className="eyebrow">AS 4 SEMANAS = A PERIODIZAÇÃO</p>
-        ${SEMANAS.map(function (s) { return html`<div className="linha-sema" key=${s.n}><span><b style=${{ color: s.cor }}>${s.nome}</b> · ${s.fase}</span><span className="mini">${s.series}× ${st.local === 'academia' ? s.repsAc : s.reps} · RIR ${s.rir}</span></div>`; })}
+        ${SEMANAS.map(function (s) { return html`<div className="linha-sema" key=${s.n}><span><b style=${{ color: s.cor }}>${s.nome}</b> · ${s.fase}</span><span className="mini">${semTrilha(s, st, 'A').series}× ${st.local === 'academia' ? semTrilha(s, st, 'A').repsAc : semTrilha(s, st, 'A').reps} · RIR ${semTrilha(s, st, 'A').rir}</span></div>`; })}
         <p className="mini">Introdução → Hipertrofia → Força → Potência e Estabilização, com reavaliação no fim. É a mesma sequência usada nas consultorias, comprimida em 30 dias.</p></div>
       <div className="card"><p className="eyebrow">VOLUME DA SEMANA ${semN} · SÉRIES POR GRUPO</p>
         <p className="mini">Faixa do seu nível: ${faixaV[0]}–${faixaV[1]} séries por grupo prioritário, cada grupo 2× ou mais na semana.</p>
@@ -2195,6 +2312,7 @@ function(a,b,c){if(!Vd(b))throw Error(n(200));return Wd(null,a,b,!1,c)};Q.unmoun
     function topo() { window.scrollTo(0, 0); }
 
     if (!st.acesso) return html`<${Acesso} ok=${function () { set({ acesso: true }); }}/>`;
+    if (!st.trilha) return html`<${Trilhas} st=${st} inicio=${true} ok=${function (id) { set({ trilha: id }); topo(); }}/>`;
     if (!st.nome || !st.objetivo || !st.local || !st.idade || editar) return html`<${BoasVindas} st=${st} ok=${function (d) { set(d); setEditar(false); topo(); }}/>`;
     function salvarTeste(res, final) {
       var a = avaliar(res, st), reg = { res: res, cores: a.cores, prio: a.prio, nivel: a.nivel, niveis: a.niveis, dor: a.dor, potencia: a.potencia, potNivel: a.potNivel, modo: modo && modo.modoTeste, data: hojeISO() };
@@ -2226,10 +2344,11 @@ function(a,b,c){if(!Vd(b))throw Error(n(200));return Wd(null,a,b,!1,c)};Q.unmoun
     function treinar(n) { setVerDia(null); setVerEx(null); setCheckin(n); }
     function marcar(n) { setSt(function (p) { var x = Object.assign({}, p); x.dias = Object.assign({}, p.dias); x.dias[n] = { feito: true, data: hojeISO(), min: 0, series: 0 }; x.conq = checarConquistas(x).conq; return x; }); }
 
-    var ABAS = [['hoje', 'Hoje', '◉'], ['plano', 'Plano', '▦'], ['exercicios', 'Exercícios', '◆'], ['metodo', 'Método', '✦'], ['progresso', 'Progresso', '▲']];
+    var ABAS = [['hoje', 'Hoje', '◉'], ['plano', 'Plano', '▦'], ['trilhas', 'Trilhas', '◧'], ['exercicios', 'Exercícios', '◆'], ['metodo', 'Método', '✦'], ['progresso', 'Progresso', '▲']];
     return html`<div className="app">
       ${aba === 'hoje' && html`<${Hoje} st=${st} treinar=${treinar} ver=${setVerDia} marcar=${marcar} reteste=${function () { setModo({ tipo: 'reteste' }); topo(); }} recomecar=${function () { set({ dias: {}, facil: {}, teste: { ini: st.teste.ini, fim: null } }); }}/>`}
       ${aba === 'plano' && html`<${Plano} st=${st} ver=${setVerDia}/>`}
+      ${aba === 'trilhas' && html`<${Trilhas} st=${st} ok=${function (id) { set({ trilha: id }); }}/>`}
       ${aba === 'exercicios' && html`<${Exercicios} st=${st} abrirEx=${setVerEx}/>`}
       ${aba === 'metodo' && html`<${Metodo} st=${st}/>`}
       ${aba === 'progresso' && html`<${Progresso} st=${st} set=${set} addMedida=${addMedida} editarPerfil=${function () { setEditar(true); topo(); }} refazerTeste=${function () { setModo({ tipo: 'escolha' }); topo(); }} apagar=${function () { var n = novoEstado(); n.acesso = true; setSt(n); setAba('hoje'); }}/>`}

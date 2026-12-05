@@ -2,13 +2,13 @@
 <html lang="pt-BR"><head><meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <meta name="theme-color" content="#0B0B0D">
-<title>XZERO 30D — Postura e glúteo em 30 dias</title>
-<meta name="description" content="Desafio de 30 dias de postura e glúteo em casa. Teste que mostra onde seu corpo trava, treino do dia pronto, cronômetro e cargas salvas. Pagamento único.">
-<meta property="og:title" content="XZERO 30D — Postura e glúteo em 30 dias, em casa">
+<title>XZERO 30D — 5 trilhas, 1 método, 30 dias</title>
+<meta name="description" content="App de 30 dias com 5 trilhas: Postura & Dor, Glúteo & Hipertrofia, Homens — Força & Postura, 60+ e Base Hyrox. Começa por um teste que mostra onde seu corpo trava. Pagamento único.">
+<meta property="og:title" content="XZERO 30D — escolha sua trilha e destrave o corpo em 30 dias">
 <meta property="og:description" content="Pague uma vez e use para sempre. Método XZERO CAOS no seu celular.">
 <link rel="icon" href="app/icon-192.png">
 <style>
-/* VOICE: treinador direto, sem enrolação, para mulheres que querem postura e glúteo
+/* VOICE: treinador direto, sem enrolação; 5 trilhas (postura, glúteo, homens, 60+, Hyrox) num app só
    IDEA: a página se comporta como o próprio app: semáforo, calendário 30/30, boneco animado
    PICTURE: celular com o boneco XZERO fazendo a ponte de glúteo
    COLOUR/TYPE: preto quente, laranja XZERO #FF5A36, lima #C6F432 de acento; Anton + Plus Jakarta Sans
@@ -72,9 +72,10 @@ h2{font-size:clamp(34px,6vw,54px)}
 </style>
 <section class="hero"><div class="w">
   <div>
-    <div class="pill"><span>NOVO</span>Pague 1 vez · use para sempre</div>
-    <h1>Postura alinhada e <span class="lj">glúteo forte</span> em 30 dias.</h1>
-    <p class="lead">O XZERO 30D é o método do personal <b>Andrews Notargiacomo</b> no seu celular, para treinar <b>em casa ou na academia</b>. Uma avaliação mostra onde seu corpo trava. Depois o app monta o treino de cada dia com cronômetro automático, carga sugerida e um boneco que mostra cada movimento.</p>
+    <div class="pill"><span>NOVO</span>5 trilhas em 1 app · pague 1 vez</div>
+    <h1>Destrave o corpo em 30 dias. <span class="lj">Na trilha certa para você.</span></h1>
+    <p class="lead">O método do personal <b>Andrews Notargiacomo</b> no seu celular, <b>em casa ou na academia</b>. Você escolhe a trilha: <b>Postura &amp; Dor, Glúteo, Homens, 60+ ou Base Hyrox</b>. Um teste mostra onde seu corpo trava e o app monta o treino de cada dia, com cronômetro, carga sugerida e boneco animado.</p>
+    <div class="mini-capas" id="miniCapas" aria-label="As 5 trilhas"></div>
     <a class="btn js-buy" href="#oferta">QUERO COMEÇAR HOJE →</a>
     <div class="checks"><span>Pagamento único</span><span>Sem mensalidade</span><span>Acesso na hora</span><span>7 dias de garantia</span></div>
   </div>
@@ -84,7 +85,7 @@ h2{font-size:clamp(34px,6vw,54px)}
     <div class="ph-card">
       <small>TREINO DE HOJE · SEMANA 2 RITMO</small>
       <h3>Glúteo &amp; Posterior</h3>
-      <div class="ph-chips"><span>⏱ ~27 min</span><span>7 exercícios</span><span>🏠 Casa</span></div>
+      <div class="ph-chips"><span>⏱ ~27 min</span><span>7 exercícios</span><span style="color:#FF8A5C">◧ Glúteo</span></div>
       <div class="boneco" data-ex="hip_thrust"></div>
       <div class="ph-go">▶ COMEÇAR TREINO</div>
     </div>
@@ -99,8 +100,8 @@ h2{font-size:clamp(34px,6vw,54px)}
 @keyframes corre{to{transform:translateX(-50%)}}
 </style>
 <div class="faixa-w"><div class="faixa" aria-hidden="true"><div>
-  CASA OU ACADEMIA<i>✦</i>PAGAMENTO ÚNICO<i>✦</i>FUNCIONA OFFLINE<i>✦</i>IPHONE E ANDROID<i>✦</i>20 A 40 MIN<i>✦</i>SEM CADASTRO<i>✦</i>
-  CASA OU ACADEMIA<i>✦</i>PAGAMENTO ÚNICO<i>✦</i>FUNCIONA OFFLINE<i>✦</i>IPHONE E ANDROID<i>✦</i>20 A 40 MIN<i>✦</i>SEM CADASTRO<i>✦</i>
+  5 TRILHAS<i>✦</i>CASA OU ACADEMIA<i>✦</i>PAGAMENTO ÚNICO<i>✦</i>FUNCIONA OFFLINE<i>✦</i>IPHONE E ANDROID<i>✦</i>20 A 40 MIN<i>✦</i>SEM CADASTRO<i>✦</i>
+  5 TRILHAS<i>✦</i>CASA OU ACADEMIA<i>✦</i>PAGAMENTO ÚNICO<i>✦</i>FUNCIONA OFFLINE<i>✦</i>IPHONE E ANDROID<i>✦</i>20 A 40 MIN<i>✦</i>SEM CADASTRO<i>✦</i>
 </div></div></div>
 
 <style>
@@ -115,12 +116,12 @@ h2{font-size:clamp(34px,6vw,54px)}
 @media(max-width:600px){.virada{flex-direction:column;text-align:center}}
 </style>
 <section class="band"><div class="w">
-  <p class="ey">Seja sincera</p>
+  <p class="ey">Sem rodeio</p>
   <h2>Você se vê aqui?</h2>
   <div class="dores">
     <div class="card dor"><span class="x">✕</span><p>Chega no fim do dia com <b>dor nas costas</b> e os ombros caídos para frente.</p></div>
-    <div class="card dor"><span class="x">✕</span><p>Já fez mil vídeos de glúteo do Instagram e <b>não viu diferença</b> no espelho.</p></div>
-    <div class="card dor"><span class="x">✕</span><p>Começa na segunda animada… e <b>na quarta a vontade já foi embora</b>.</p></div>
+    <div class="card dor"><span class="x">✕</span><p>Já copiou mil treinos do Instagram e <b>não viu diferença</b> no espelho.</p></div>
+    <div class="card dor"><span class="x">✕</span><p>Começa na segunda com tudo… e <b>na quarta a vontade já foi embora</b>.</p></div>
     <div class="card dor"><span class="x">✕</span><p>Na hora do treino <b>não sabe o que fazer</b>, quantas vezes nem quanto descansar.</p></div>
   </div>
   <div class="card virada">
@@ -167,6 +168,81 @@ h2{font-size:clamp(34px,6vw,54px)}
 </div></section>
 
 <style>
+.mini-capas{display:flex;gap:8px;flex-wrap:wrap;margin:-8px 0 24px}
+.mini-capas span{border:1px solid;border-radius:99px;padding:5px 12px;font-size:13px;font-weight:800;background:#0B0B0D}
+.trilhas-sec{overflow:hidden}
+.capas{display:flex;gap:14px;overflow-x:auto;scroll-snap-type:x mandatory;padding:6px max(5vw,18px) 16px;margin:28px calc(-1 * max(5vw,18px)) 0;scrollbar-width:thin;scrollbar-color:#33333b transparent}
+@media(min-width:1180px){.capas{margin:28px 0 0;padding:6px 0 16px}}
+.capa{flex:0 0 min(270px,74vw);scroll-snap-align:start;border-radius:24px;border:1.5px solid var(--bd);overflow:hidden;display:flex;flex-direction:column;background:#121215;position:relative;transition:transform .25s,border-color .25s}
+.capa:hover{transform:translateY(-4px);border-color:var(--c)}
+.capa .pal{aspect-ratio:4/3;display:flex;align-items:flex-end;justify-content:center;padding:26px 10px 0}
+.capa .pal .boneco{width:100%}
+.capa .tx{padding:16px 18px 20px;display:flex;flex-direction:column;gap:8px;flex:1}
+.capa small{color:var(--c);font-weight:800;font-size:12.5px;letter-spacing:.3px}
+.capa h3{font-size:30px}
+.capa p{margin:0;color:#D9D5CF;font-size:15px}
+.capa .dose{display:flex;flex-direction:column;gap:6px;margin-top:4px}
+.capa .dose span{font-size:13.5px;font-weight:700;color:var(--tx)}
+.capa .dose span:before{content:'▸ ';color:var(--c)}
+.capa .av{font-size:12.5px;color:#FFD875;background:#2A200B;border-radius:12px;padding:8px 10px;margin-top:auto}
+.capa .tag{position:absolute;top:12px;left:12px;background:var(--br);color:#160703;font-weight:900;font-size:11.5px;letter-spacing:1px;border-radius:99px;padding:4px 10px}
+.capa .go{margin-top:6px;font-weight:800;color:var(--c);text-decoration:none;font-size:15px}
+.como{display:grid;gap:12px;margin-top:22px}
+@media(min-width:900px){.como{grid-template-columns:repeat(3,minmax(0,1fr))}}
+.como .card{display:flex;gap:14px;align-items:flex-start}
+.como b.n{font-family:var(--fd);font-weight:400;font-size:34px;color:var(--br);line-height:1}
+.como p{margin:4px 0 0;color:var(--mu);font-size:15px}
+.homens .w{display:grid;gap:30px;align-items:center}
+@media(min-width:900px){.homens .w{grid-template-columns:1fr 1fr}}
+.tab{width:100%;border-collapse:collapse;font-size:15px}
+.tab th{text-align:left;color:var(--mu);font-size:12px;letter-spacing:1.5px;text-transform:uppercase;padding:0 8px 10px}
+.tab td{padding:12px 8px;border-top:1px solid var(--bd)}
+.tab td b{font-family:var(--fd);font-weight:400;font-size:24px}
+.tab .up{color:#7FB2FF}
+.lista-h{list-style:none;padding:0;margin:18px 0 0;display:grid;gap:10px}
+.lista-h li{padding-left:28px;position:relative;color:#D9D5CF}
+.lista-h li:before{content:'';position:absolute;left:4px;top:8px;width:10px;height:10px;border-radius:3px;background:#7FB2FF}
+</style>
+<section class="band trilhas-sec" id="trilhas"><div class="w">
+  <p class="ey">5 trilhas. 1 método.</p>
+  <h2>Escolha a sua trilha. <span class="lj">Troque quando quiser.</span></h2>
+  <p class="mu" style="font-size:17px;max-width:680px">Todas seguem o mesmo método: avaliação, correção e progressão. O que muda é a dose. Você compra um app só e leva as 5.</p>
+  <div class="capas" id="capas"></div>
+  <div class="como">
+    <div class="card"><b class="n">1</b><div><b>Escolhe a trilha</b><p>Na primeira tela do app. Cada capa diz para quem é e o que muda.</p></div></div>
+    <div class="card"><b class="n">2</b><div><b>Faz a avaliação</b><p>Testes com semáforo verde, amarelo e vermelho. O treino só vem depois.</p></div></div>
+    <div class="card"><b class="n">3</b><div><b>Troca quando quiser</b><p>Na aba Trilhas. A troca muda só os próximos treinos, nenhum dia feito é apagado.</p></div></div>
+  </div>
+</div></section>
+
+<section class="band homens" style="background:#0D1118"><div class="w">
+  <div>
+    <p class="ey" style="color:#7FB2FF">Novo · Homens — Força &amp; Postura</p>
+    <h2>Homem também <span style="color:#7FB2FF">trava.</span></h2>
+    <p class="mu" style="font-size:17px;margin:16px 0 0">Ombro para frente, lombar reclamando e supino que não sobe. A trilha Homens é para quem quer <b style="color:var(--tx)">peito e costas fortes sem abrir mão da postura</b> e de treinar sem dor.</p>
+    <ul class="lista-h">
+      <li>+1 série no principal dos treinos de parte de cima e corpo todo</li>
+      <li>Dias de glúteo e pernas continuam iguais: perna forte segura a lombar</li>
+      <li>Mesma avaliação, check-in de dor e sono e reteste no dia 30</li>
+      <li>Em casa ou na academia</li>
+    </ul>
+    <a class="btn" href="#oferta" style="margin-top:24px;background:#7FB2FF;box-shadow:none">QUERO A TRILHA HOMENS →</a>
+  </div>
+  <div class="card">
+    <p class="ey" style="margin-bottom:14px">O extra só entra onde faz sentido</p>
+    <table class="tab">
+      <thead><tr><th>Dia</th><th>Postura</th><th>Homens</th></tr></thead>
+      <tbody>
+        <tr><td>Dia 8<br><small class="mu">Glúteo e pernas</small></td><td><b>3</b> séries</td><td><b>3</b> séries</td></tr>
+        <tr><td>Dia 9<br><small class="mu">Parte de cima</small></td><td><b>3</b> séries</td><td class="up"><b>4</b> séries</td></tr>
+        <tr><td>Dia 12<br><small class="mu">Corpo todo</small></td><td><b>3</b> séries</td><td class="up"><b>4</b> séries</td></tr>
+      </tbody>
+    </table>
+    <p class="mu" style="font-size:13.5px;margin:12px 0 0">Séries do movimento principal na semana 2, conferidas no próprio app.</p>
+  </div>
+</div></section>
+
+<style>
 .quiz-wrap{max-width:640px;margin:0 auto;text-align:center}
 .quiz{margin-top:26px;text-align:left}
 .qbar{display:flex;gap:8px;margin-bottom:18px}.qbar i{flex:1;height:6px;border-radius:9px;background:var(--bd)}.qbar i.on{background:var(--br)}
@@ -181,8 +257,8 @@ h2{font-size:clamp(34px,6vw,54px)}
 </style>
 <section class="band" id="teste"><div class="w"><div class="quiz-wrap">
   <p class="ey">Teste de 20 segundos</p>
-  <h2>Qual é o seu ponto de partida?</h2>
-  <p class="mu">Responda 3 perguntas e veja como o app monta os seus primeiros dias.</p>
+  <h2>Qual trilha <span class="lj">é a sua?</span></h2>
+  <p class="mu">Responda 4 perguntas e veja sua trilha e como o app monta os seus primeiros dias.</p>
   <div class="card quiz" id="quiz"></div>
 </div></div></section>
 
@@ -204,10 +280,10 @@ h2{font-size:clamp(34px,6vw,54px)}
   <h2>4 semanas. <span class="lj">Cada uma sobe um degrau.</span></h2>
   <p class="mu" style="font-size:17px;max-width:640px">Progressão planejada de volume e dificuldade: seu corpo evolui sem se machucar e sem enjoar.</p>
   <div class="semanas">
-    <div class="card sem"><small>SEMANA 1</small><h3 style="color:#9FD4FF">Base</h3><p>Aprende os movimentos direito e acorda o glúteo.</p><div class="bars"><i style="background:#9FD4FF"></i><i></i><i></i><i></i></div></div>
-    <div class="card sem"><small>SEMANA 2</small><h3 style="color:#FF8A5C">Ritmo</h3><p>Mais séries, menos descanso. O suor começa de verdade.</p><div class="bars"><i style="background:#FF8A5C"></i><i style="background:#FF8A5C"></i><i></i><i></i></div></div>
-    <div class="card sem"><small>SEMANA 3</small><h3 style="color:#FF5A36">Força</h3><p>O app sobe sozinho para as variações mais difíceis.</p><div class="bars"><i style="background:#FF5A36"></i><i style="background:#FF5A36"></i><i style="background:#FF5A36"></i><i></i></div></div>
-    <div class="card sem"><small>SEMANA 4</small><h3 style="color:#C6F432">Fechamento</h3><p>A reta final e o reteste. Aqui você vira quem termina o que começa.</p><div class="bars"><i style="background:#C6F432"></i><i style="background:#C6F432"></i><i style="background:#C6F432"></i><i style="background:#C6F432"></i></div></div>
+    <div class="card sem"><small>SEMANA 1</small><h3 style="color:#9FD4FF">Base</h3><p>Aprende os movimentos direito e acorda o corpo inteiro.</p><div class="bars"><i style="background:#9FD4FF"></i><i></i><i></i><i></i></div></div>
+    <div class="card sem"><small>SEMANA 2</small><h3 style="color:#FF8A5C">Ritmo</h3><p>O volume sobe conforme a trilha: glúteo e homens ganham série extra, Hyrox encurta o descanso.</p><div class="bars"><i style="background:#FF8A5C"></i><i style="background:#FF8A5C"></i><i></i><i></i></div></div>
+    <div class="card sem"><small>SEMANA 3</small><h3 style="color:#FF5A36">Força</h3><p>Carga maior, menos repetições. Na trilha 60+, o ritmo continua protegido.</p><div class="bars"><i style="background:#FF5A36"></i><i style="background:#FF5A36"></i><i style="background:#FF5A36"></i><i></i></div></div>
+    <div class="card sem"><small>SEMANA 4</small><h3 style="color:#C6F432">Fechamento</h3><p>Potência só para quem passou nos testes (60+ fica sem). No dia 30, o reteste.</p><div class="bars"><i style="background:#C6F432"></i><i style="background:#C6F432"></i><i style="background:#C6F432"></i><i style="background:#C6F432"></i></div></div>
   </div>
   <div class="card" style="margin-top:14px"><div style="display:flex;justify-content:space-between;align-items:center"><b style="font-size:18px">Seu calendário</b><b class="lj" style="font-family:var(--fd);font-size:34px;font-weight:400">30/30</b></div>
     <div class="cal" id="cal"></div></div>
@@ -244,7 +320,7 @@ h2{font-size:clamp(34px,6vw,54px)}
 .criador p{color:#D9D5CF;font-size:17px}
 </style>
 <section class="band criador" style="background:#0F0F12"><div class="w">
-  <div class="selo"><b>XZERO<br>CAOS</b><span>MÉTODO DE POSTURA &amp; GLÚTEO</span></div>
+  <div class="selo"><b>XZERO<br>CAOS</b><span>MÉTODO DE POSTURA &amp; FORÇA</span></div>
   <div>
     <p class="ey">Quem criou</p>
     <h2>Andrews <span class="lj">Notargiacomo</span></h2>
@@ -303,6 +379,7 @@ input[type=range]{width:100%;accent-color:var(--br);height:32px}
     <div class="unico">💳 Pagamento único. Você paga uma vez e usa o app para sempre. Sem mensalidade.</div>
     <ul class="inc">
       <li>App XZERO 30D no celular (iPhone e Android)</li>
+      <li><b>As 5 trilhas no mesmo app</b>: troque quando quiser sem perder nenhum dia feito</li>
       <li>Avaliação “Onde seu corpo trava?” com até 12 testes e reteste no dia 30</li>
       <li>Cardio com as suas zonas de frequência cardíaca, se o objetivo for emagrecer</li>
       <li>Plano de 30 dias completo, dia a dia, em 4 semanas</li>
@@ -330,11 +407,16 @@ details p{margin:0;padding:0 20px 18px;color:#D9D5CF}
   <p class="ey">Dúvidas</p>
   <h2>Perguntas frequentes</h2>
   <details><summary>Preciso de equipamento? Serve para academia?</summary><p>Serve para os dois: você escolhe onde treina e o app troca os exercícios. Em casa, o básico é peso do corpo, uma cadeira firme e uma parede. Uma mini band (uns R$ 20) deixa o glúteo bem melhor, e halter é opcional (galão de água ou mochila servem). Na academia, o app usa leg press, Smith, cabo e máquinas.</p></details>
+  <details><summary>Qual trilha eu escolho? Posso trocar?</summary><p>Faça o teste de 20 segundos aqui na página ou escolha pela capa: Postura &amp; Dor se o que pesa é dor e má postura, Glúteo se o foco é forma e massa, Homens para força de peito e costas, 60+ para um ritmo mais leve e Base Hyrox para condicionamento. Você leva as 5 e troca na aba Trilhas quando quiser. A troca muda só os próximos treinos, nenhum dia feito é apagado.</p></details>
+  <details><summary>Serve para homem?</summary><p>Serve. A trilha Homens — Força &amp; Postura dá 1 série a mais no principal dos treinos de parte de cima e corpo todo, mantendo a avaliação e a correção de postura.</p></details>
+  <details><summary>Tenho mais de 60 anos. Posso fazer?</summary><p>Pode, na trilha 60+: 2 séries, mais descanso, progressão lenta e nada de saltos ou potência. Se tiver pressão alta, problema cardíaco ou usa remédio para o coração, converse com seu médico antes.</p></details>
+  <details><summary>A trilha Hyrox me prepara para a prova?</summary><p>Ela monta a base: força e intervalos nos dias de treino. Não é preparação completa de prova: o app não tem sled, wall ball nem corrida de prova.</p></details>
+  <details><summary>Vem plano alimentar?</summary><p>Não. O app é de treino. Para hipertrofia ou emagrecimento, a alimentação faz muita diferença: o ideal é alinhar com um nutricionista.</p></details>
   <details><summary>Serve para quem nunca treinou?</summary><p>Serve. O teste do primeiro dia define seu nível. Quem começa no nível Base faz as versões mais fáceis, e o app sobe um degrau sozinho na semana 3.</p></details>
   <details><summary>Tenho dor no joelho, lombar ou ombro. Posso fazer?</summary><p>No teste você marca onde dói, e o app troca os exercícios que pioram essa região por versões mais seguras. Dor forte, lesão recente, gestação ou pressão alta sem controle: fale com seu médico antes de começar.</p></details>
   <details><summary>Quanto tempo por dia?</summary><p>Em casa, de 20 a 40 minutos (sobe ao longo das semanas). Na academia, de 30 a 60. Se escolher emagrecer, entram de 10 a 15 minutos de cardio no fim. Toda semana tem 1 dia de descanso.</p></details>
   <details><summary>Como eu recebo o app?</summary><p>Logo depois do pagamento chega no seu e-mail o link do app e o seu código de acesso. Você abre no navegador, toca em “Adicionar à tela inicial” e ele vira um app no seu celular. Depois disso funciona até sem internet.</p></details>
-  <details><summary>É assinatura? Vou ser cobrada todo mês?</summary><p>Não. É pagamento único, sem renovação automática.</p></details>
+  <details><summary>É assinatura? Vou ser cobrado todo mês?</summary><p>Não. É pagamento único, sem renovação automática.</p></details>
   <details><summary>E depois dos 30 dias?</summary><p>O app continua seu. Você pode refazer o desafio com cargas maiores e comparar com a primeira vez. Se quiser um plano feito só para você, chame o Andrews no WhatsApp.</p></details>
 </div></section>
 
@@ -353,7 +435,7 @@ footer a{color:var(--tx)}
 <section class="band final"><div class="w">
   <div class="boneco" data-ex="ponte"></div>
   <h2>Daqui a 30 dias você vai agradecer <span class="lj">por ter começado hoje.</span></h2>
-  <p class="mu" style="font-size:17px;max-width:560px;margin:16px auto 26px">Em casa ou na academia, com um plano que começa pelo seu corpo.</p>
+  <p class="mu" style="font-size:17px;max-width:560px;margin:16px auto 26px">5 trilhas, em casa ou na academia, com um plano que começa pelo seu corpo.</p>
   <a class="btn js-buy" href="#oferta">QUERO COMEÇAR HOJE →</a>
 </div></section>
 <footer><div class="w">
@@ -954,7 +1036,29 @@ footer a{color:var(--tx)}
 
   var FRASES = ['Cada repetição bem feita conta mais que dez feitas de qualquer jeito.', 'Postura não é força de vontade. É músculo treinado.', 'Hoje é 1%. Em 30 dias é outra pessoa no espelho.', 'Glúteo forte, lombar agradece.', 'Feito é melhor que perfeito. Só não pula o dia.', 'Você não precisa de motivação. Precisa de 20 minutos.', 'Constância bate intensidade. Sempre.', 'O corpo responde ao que você repete.'];
 
-  root.XZData = { EX: EX, SEMANAS: SEMANAS, TREINOS: TREINOS, DIAS: DIAS, BLOCO_NOME: BLOCO_NOME, FRASES: FRASES };
+  // ---------- TRILHAS (mesmo método, dose diferente) ----------
+  // extraA_C / extraB_D: +1 série no movimento principal desses treinos a partir da semana 2
+  var TRILHAS = [
+    { id: 'postura', nome: 'Postura & Dor', curto: 'Postura', para: 'Para quem tem dor e má postura', cor: '#9FD4FF', ex: 'wall_slide', obj: 'postura',
+      txt: 'A trilha original. Mobilidade, core e correção para destravar o corpo com segurança.',
+      dose: ['2 → 3 séries no principal', 'Descanso de 75 s na academia', 'Correção em todo treino'] },
+    { id: 'gluteo', nome: 'Glúteo & Hipertrofia', curto: 'Glúteo', para: 'Para ganhar forma e massa', cor: '#FF5A36', ex: 'hip_thrust', obj: 'gluteo', extraA_C: true,
+      txt: 'Mais volume onde importa. A partir da semana 2, o principal dos dias de glúteo e pernas sobe para 4 séries.',
+      dose: ['4 séries no principal (dias de glúteo)', 'Descanso de 75 s na academia', 'Bi-set, rest-pause e drop-set'],
+      aviso: 'O app não inclui plano alimentar. Hipertrofia também depende de comer bem: alinhe com um nutricionista.' },
+    { id: 'homens', nome: 'Homens — Força & Postura', curto: 'Homens', tag: 'NOVO', para: 'Para homem que quer força, peito e costas', cor: '#7FB2FF', ex: 'remada_curvada', obj: 'forca', extraB_D: true,
+      txt: 'O equivalente da trilha de glúteo, para homens. +1 série no principal dos treinos de parte de cima e corpo todo, sem abrir mão da postura.',
+      dose: ['4 séries nos treinos B e D', 'Dias de glúteo e pernas iguais', 'Descanso de 75 s na academia'] },
+    { id: 'sessenta', nome: '60+ Mobilidade & Força', curto: '60+', para: 'Para 60+, ritmo mais leve', cor: '#3DDC97', ex: 'agach_cadeira', obj: 'funcional', leve60: true,
+      txt: 'Progressão lenta, sem saltos e sem potência. Equilíbrio e força para o dia a dia, com mais descanso entre as séries.',
+      dose: ['2 séries no principal', 'Descanso de 90 s na academia', 'Sem potência na semana 4'] },
+    { id: 'hyrox', nome: 'Base Hyrox', curto: 'Hyrox', para: 'Para condicionamento e base de atleta', cor: '#FFC53D', ex: 'step_up', obj: 'condic', hyrox: true,
+      txt: 'Força + intervalos. Bloco “Intervalos base Hyrox” nos dias de força e descanso mais curto a partir da semana 2.',
+      dose: ['3 séries + intervalos', 'Descanso de 65 s na academia', 'Intervalos nos 4 treinos de força'],
+      aviso: 'É base, não preparação completa de prova: o app não tem sled, wall ball nem corrida de prova.' }
+  ];
+
+  root.XZData = { EX: EX, SEMANAS: SEMANAS, TREINOS: TREINOS, DIAS: DIAS, BLOCO_NOME: BLOCO_NOME, FRASES: FRASES, TRILHAS: TRILHAS };
   if (typeof module !== 'undefined') module.exports = root.XZData;
 })(typeof window !== 'undefined' ? window : globalThis);
 </script>
@@ -978,6 +1082,15 @@ footer a{color:var(--tx)}
   document.querySelector('[data-preco-grande]').innerHTML = '<sup>R$</sup>' + ri + '<small>,' + ce + '</small>';
   // botão final de compra vai pro checkout; sem checkout configurado, vai pro WhatsApp
   document.querySelectorAll('.box .js-buy').forEach(a => { a.href = temCheckout ? CONFIG.CHECKOUT : zapCompra; a.target = '_blank'; a.rel = 'noopener'; });
+
+  // trilhas (vêm do próprio app: mesma fonte de dados)
+  const T = XZData.TRILHAS;
+  document.getElementById('miniCapas').innerHTML = T.map(t => '<span style="color:' + t.cor + ';border-color:' + t.cor + '66">' + t.curto + '</span>').join('');
+  document.getElementById('capas').innerHTML = T.map(t =>
+    '<article class="capa" style="--c:' + t.cor + '">' + (t.tag ? '<span class="tag">' + t.tag + '</span>' : '') +
+    '<div class="pal" style="background:linear-gradient(170deg,' + t.cor + '55,#121215 85%)"><div class="boneco" data-ex="' + t.ex + '"></div></div>' +
+    '<div class="tx"><small>' + t.para + '</small><h3>' + t.nome + '</h3><p>' + t.txt + '</p><div class="dose">' + t.dose.map(d => '<span>' + d + '</span>').join('') + '</div>' +
+    (t.aviso ? '<p class="av">⚠ ' + t.aviso + '</p>' : '') + '<a class="go" href="#oferta">Quero esta trilha →</a></div></article>').join('');
 
   // bonecos animados (só animam quando visíveis)
   const bonecos = [...document.querySelectorAll('.boneco[data-ex]')];
@@ -1012,7 +1125,8 @@ footer a{color:var(--tx)}
 
   // teste de 20 segundos
   const Q = [
-    { t: 'Qual é o seu objetivo principal?', s: 'Escolha o que mais pesa para você hoje.', o: [['🧍‍♀️', 'Melhorar a postura', 'ombros para trás, menos dor nas costas', 'postura'], ['🍑', 'Glúteo e pernas', 'mais firmeza e forma', 'gluteo'], ['⚡', 'Os dois', 'postura e glúteo juntos', 'os2']] },
+    { t: 'O que você mais quer agora?', s: 'Escolha o que mais pesa para você hoje.', o: [['🧍', 'Postura e menos dor', 'costas, ombros, pescoço', 'postura'], ['🍑', 'Glúteo e pernas', 'forma e massa', 'gluteo'], ['💪', 'Força, peito e costas', 'treino para homens', 'homens'], ['🫀', 'Condicionamento', 'fôlego e base de atleta (Hyrox)', 'hyrox']] },
+    { t: 'Qual é a sua idade?', s: 'Muda a dose e o ritmo da progressão.', o: [['🌱', 'Até 39', '', 'jovem'], ['⏳', '40 a 59', '', 'meia'], ['🧓', '60 ou mais', '', '60']] },
     { t: 'Onde seu corpo mais reclama?', s: 'No dia a dia ou quando tenta treinar.', o: [['🦴', 'Costas e ombros', 'tensão, dor no fim do dia', 'costas'], ['🦵', 'Joelho', 'incomoda para agachar ou subir escada', 'joelho'], ['✅', 'Nada me incomoda', 'só quero evoluir', 'nada']] },
     { t: 'Como está seu treino hoje?', s: 'Sem julgamento.', o: [['🌱', 'Nunca treinei', 'ou faz muito tempo', 'zero'], ['⏸️', 'Parei há pouco', 'já treinei, quero voltar', 'parada'], ['🔥', 'Já treino', 'quero um plano melhor', 'ativa']] }
   ];
@@ -1023,19 +1137,23 @@ footer a{color:var(--tx)}
     if (i < Q.length) {
       const q = Q[i];
       box.innerHTML = bar + '<h3>' + q.t + '</h3><p class="mu" style="margin:0">' + q.s + '</p><div class="opts">' +
-        q.o.map((o, k) => '<button class="opt" data-k="' + k + '"><span class="e">' + o[0] + '</span><span><b>' + o[1] + '</b><small>' + o[2] + '</small></span></button>').join('') + '</div>';
+        q.o.map((o, k) => '<button class="opt" data-k="' + k + '"><span class="e">' + o[0] + '</span><span><b>' + o[1] + '</b>' + (o[2] ? '<small>' + o[2] + '</small>' : '') + '</span></button>').join('') + '</div>';
       box.querySelectorAll('.opt').forEach(b => b.onclick = () => { resp[i] = Q[i].o[+b.dataset.k][3]; render(i + 1); });
       return;
     }
-    const [obj, dor, nivel] = resp;
-    const nomeObj = { postura: 'postura', gluteo: 'glúteo e pernas', os2: 'postura e glúteo' }[obj];
-    const focoDor = { costas: 'Deslizamento na parede, Y de bruços e mobilidade do meio das costas entram no seu aquecimento para abrir o peito e aliviar a tensão.', joelho: 'Agachamento e afundo começam na versão mais fácil, com reforço de glúteo lateral para o joelho parar de entrar.', nada: 'Seu foco é progressão: o app sobe de nível com você ao longo das semanas.' }[dor];
-    const nv = nivel === 'ativa' && dor !== 'joelho' ? 'Intermediária' : 'Base';
-    box.innerHTML = bar + '<div class="res"><p class="ey" style="margin:0 0 6px">Seu ponto de partida</p><h3>Nível ' + nv + ' · foco em ' + nomeObj + '</h3>' +
-      '<div class="foco"><b>Semana 1</b><p class="mu" style="margin:4px 0 0">' + (nv === 'Base' ? 'Versões mais fáceis, 2 séries por exercício e bastante técnica. Ninguém começa se machucando.' : 'Versões padrão, 2 séries, foco em técnica antes de pesar.') + '</p></div>' +
+    const [obj, idade, dor, nivel] = resp;
+    const tid = idade === '60' ? 'sessenta' : obj;
+    const t = T.filter(x => x.id === tid)[0];
+    const focoDor = { costas: 'Deslizamento na parede, Y de bruços e mobilidade do meio das costas entram no seu aquecimento para abrir o peito e aliviar a tensão.', joelho: 'Agachamento e afundo começam na versão mais fácil, com reforço de glúteo lateral para o joelho parar de entrar.', nada: 'Sem travas declaradas: o teste do dia 1 confirma e o app já começa nas versões padrão.' }[dor];
+    const base = nivel !== 'ativa' || dor === 'joelho' || idade === '60';
+    box.innerHTML = bar + '<div class="res"><p class="ey" style="margin:0 0 6px">Sua trilha</p><h3 style="color:' + t.cor + '">' + t.nome + '</h3>' +
+      '<p class="mu" style="margin:6px 0 0">' + t.txt + '</p>' +
+      (idade === '60' && obj !== 'postura' ? '<p class="mu" style="font-size:14px;margin:8px 0 0">Com 60+, a trilha 60+ é a mais segura para começar. Dá para trocar depois na aba Trilhas.</p>' : '') +
+      '<div class="foco"><b>Semana 1 · nível ' + (base ? 'Base' : 'Intermediário') + '</b><p class="mu" style="margin:4px 0 0">' + (base ? 'Versões mais fáceis, 2 séries por exercício e bastante técnica. Ninguém começa se machucando.' : 'Versões padrão, 2 séries, foco em técnica antes de pesar.') + '</p></div>' +
       '<div class="foco"><b>Seu ajuste</b><p class="mu" style="margin:4px 0 0">' + focoDor + '</p></div>' +
-      '<p class="mu" style="font-size:14px">O teste completo dentro do app confirma isso com 5 medidas reais no primeiro dia.</p>' +
-      '<a class="btn full" href="#oferta">QUERO MEU PLANO →</a><button class="opt" style="justify-content:center;margin-top:10px;min-height:48px" id="refaz">Refazer</button></div>';
+      (t.aviso ? '<p class="mu" style="font-size:14px">⚠ ' + t.aviso + '</p>' : '') +
+      '<p class="mu" style="font-size:14px">A avaliação completa dentro do app confirma isso com testes reais no primeiro dia.</p>' +
+      '<a class="btn full" href="#oferta">QUERO A TRILHA ' + t.curto.toUpperCase() + ' →</a><button class="opt" style="justify-content:center;margin-top:10px;min-height:48px" id="refaz">Refazer</button></div>';
     document.getElementById('refaz').onclick = () => { resp.length = 0; render(0); };
   }
   render(0);

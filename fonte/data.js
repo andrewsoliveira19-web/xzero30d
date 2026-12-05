@@ -455,6 +455,28 @@
 
   var FRASES = ['Cada repetição bem feita conta mais que dez feitas de qualquer jeito.', 'Postura não é força de vontade. É músculo treinado.', 'Hoje é 1%. Em 30 dias é outra pessoa no espelho.', 'Glúteo forte, lombar agradece.', 'Feito é melhor que perfeito. Só não pula o dia.', 'Você não precisa de motivação. Precisa de 20 minutos.', 'Constância bate intensidade. Sempre.', 'O corpo responde ao que você repete.'];
 
-  root.XZData = { EX: EX, SEMANAS: SEMANAS, TREINOS: TREINOS, DIAS: DIAS, BLOCO_NOME: BLOCO_NOME, FRASES: FRASES };
+  // ---------- TRILHAS (mesmo método, dose diferente) ----------
+  // extraA_C / extraB_D: +1 série no movimento principal desses treinos a partir da semana 2
+  var TRILHAS = [
+    { id: 'postura', nome: 'Postura & Dor', curto: 'Postura', para: 'Para quem tem dor e má postura', cor: '#9FD4FF', ex: 'wall_slide', obj: 'postura',
+      txt: 'A trilha original. Mobilidade, core e correção para destravar o corpo com segurança.',
+      dose: ['2 → 3 séries no principal', 'Descanso de 75 s na academia', 'Correção em todo treino'] },
+    { id: 'gluteo', nome: 'Glúteo & Hipertrofia', curto: 'Glúteo', para: 'Para ganhar forma e massa', cor: '#FF5A36', ex: 'hip_thrust', obj: 'gluteo', extraA_C: true,
+      txt: 'Mais volume onde importa. A partir da semana 2, o principal dos dias de glúteo e pernas sobe para 4 séries.',
+      dose: ['4 séries no principal (dias de glúteo)', 'Descanso de 75 s na academia', 'Bi-set, rest-pause e drop-set'],
+      aviso: 'O app não inclui plano alimentar. Hipertrofia também depende de comer bem: alinhe com um nutricionista.' },
+    { id: 'homens', nome: 'Homens — Força & Postura', curto: 'Homens', tag: 'NOVO', para: 'Para homem que quer força, peito e costas', cor: '#7FB2FF', ex: 'remada_curvada', obj: 'forca', extraB_D: true,
+      txt: 'O equivalente da trilha de glúteo, para homens. +1 série no principal dos treinos de parte de cima e corpo todo, sem abrir mão da postura.',
+      dose: ['4 séries nos treinos B e D', 'Dias de glúteo e pernas iguais', 'Descanso de 75 s na academia'] },
+    { id: 'sessenta', nome: '60+ Mobilidade & Força', curto: '60+', para: 'Para 60+, ritmo mais leve', cor: '#3DDC97', ex: 'agach_cadeira', obj: 'funcional', leve60: true,
+      txt: 'Progressão lenta, sem saltos e sem potência. Equilíbrio e força para o dia a dia, com mais descanso entre as séries.',
+      dose: ['2 séries no principal', 'Descanso de 90 s na academia', 'Sem potência na semana 4'] },
+    { id: 'hyrox', nome: 'Base Hyrox', curto: 'Hyrox', para: 'Para condicionamento e base de atleta', cor: '#FFC53D', ex: 'step_up', obj: 'condic', hyrox: true,
+      txt: 'Força + intervalos. Bloco “Intervalos base Hyrox” nos dias de força e descanso mais curto a partir da semana 2.',
+      dose: ['3 séries + intervalos', 'Descanso de 65 s na academia', 'Intervalos nos 4 treinos de força'],
+      aviso: 'É base, não preparação completa de prova: o app não tem sled, wall ball nem corrida de prova.' }
+  ];
+
+  root.XZData = { EX: EX, SEMANAS: SEMANAS, TREINOS: TREINOS, DIAS: DIAS, BLOCO_NOME: BLOCO_NOME, FRASES: FRASES, TRILHAS: TRILHAS };
   if (typeof module !== 'undefined') module.exports = root.XZData;
 })(typeof window !== 'undefined' ? window : globalThis);

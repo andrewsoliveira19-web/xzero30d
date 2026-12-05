@@ -210,3 +210,18 @@ a{color:var(--br2)}
 .ex-linha.atual{outline:1.5px solid var(--br)}
 .inp.hora{width:120px;padding:8px 10px;font-size:16px}
 .tabbar button span{font-size:10.5px}
+/* ---------- trilhas (capas estilo Netflix) ---------- */
+.capas{display:flex;gap:12px;overflow-x:auto;scroll-snap-type:x mandatory;margin:18px -18px 14px;padding:4px 18px 10px;scrollbar-width:none;-webkit-overflow-scrolling:touch}
+.capas::-webkit-scrollbar{display:none}
+.capa{position:relative;flex:0 0 58%;max-width:230px;aspect-ratio:2/3;scroll-snap-align:start;border-radius:20px;border:2px solid var(--bd);overflow:hidden;padding:0;text-align:left;color:var(--tx);background:#121215;display:flex;flex-direction:column;transition:transform .2s,border-color .2s;cursor:pointer}
+.capa.on{border-color:var(--c);transform:translateY(-3px);box-shadow:0 14px 34px #0009}
+.capa-palco{flex:1;display:flex;align-items:center;justify-content:center;padding:28px 8px 0}
+.capa-palco .boneco{width:100%}
+.capa-txt{padding:12px 14px 14px;background:linear-gradient(180deg,transparent,#000c 40%)}
+.capa-txt small{display:block;color:var(--c);font-size:11px;font-weight:800;letter-spacing:.3px;line-height:1.25}
+.capa-txt b{display:block;font-family:var(--fd);font-weight:400;text-transform:uppercase;font-size:22px;line-height:1.02;margin-top:4px}
+.capa-tag{position:absolute;top:10px;left:10px;z-index:2;background:var(--br);color:#160703;font-size:10.5px;font-weight:900;letter-spacing:1px;border-radius:99px;padding:3px 9px}
+.capa-tag.atual{left:auto;right:10px;background:var(--li);color:#141a03}
+.capa-det .h2{margin:4px 0 6px}
+.aviso-trilha{background:#2A200B;border:1px solid #FFC53D55;color:#FFD875;border-radius:14px;padding:10px 12px;font-size:13.5px;margin:12px 0 0}
+.trilhas-tela{padding-bottom:40px}
