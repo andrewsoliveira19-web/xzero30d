@@ -3,7 +3,7 @@
   'use strict';
   // ================== CONFIGURAÇÃO (Andrews edita aqui) ==================
   var CONFIG = {
-    CODIGOS: ['XZERO30'],            // códigos de acesso aceitos (entregue ao comprador)
+    ATIVAR: '/api/ativar',           // ativação do código pessoal (Netlify Function); códigos em netlify/codigos.mts
     WHATS: '5547992382829',          // suporte no WhatsApp
     INSTA: 'andrewsnotargiacomo',
     MARCA: 'XZERO CAOS'
@@ -29,7 +29,7 @@
   function r05(v) { return Math.round(v * 2) / 2; }
   function nomeEx(it) { return it.nome || (EX[it.id] && EX[it.id].nome) || ''; }
 
-  var PADRAO = { v: 1, acesso: false, nome: '', idade: null, objetivo: '', emagrecer: false, local: '', equip: [], nivel: 0, niveis: {}, potencia: false, potNivel: 1, tipoTeste: 'completo',
+  var PADRAO = { v: 1, acesso: false, codigo: '', nome: '', idade: null, objetivo: '', emagrecer: false, local: '', equip: [], nivel: 0, niveis: {}, potencia: false, potNivel: 1, tipoTeste: 'completo',
     teste: { ini: null, fim: null }, dor: [], prio: [], dias: {}, log: {}, facil: {}, extra: {}, medidas: [], som: true, vib: true, conq: {}, criado: null };
   function novoEstado() { var s = JSON.parse(JSON.stringify(PADRAO)); s.criado = hojeISO(); return s; }
   function carregar() {
@@ -425,22 +425,58 @@
   var AVATAR = html`<svg viewBox="0 0 52 52"><rect width="52" height="52" fill="#FF5A36"/><path d="M10 52c2-12 8-17 16-17s14 5 16 17z" fill="#140603"/><circle cx="26" cy="23" r="11" fill="#F6DCC8"/><path d="M15 22a11 11 0 0 1 22 0c-4-4-9-5-14-3-3 1-6 2-8 3z" fill="#2B1B14"/><circle cx="26" cy="9" r="5" fill="#2B1B14"/><circle cx="22" cy="25" r="1.3" fill="#2B1B14"/><circle cx="30" cy="25" r="1.3" fill="#2B1B14"/><path d="M22.5 29q3.5 2.5 7 0" stroke="#2B1B14" strokeWidth="1.4" fill="none" strokeLinecap="round"/><rect x="14" y="14.5" width="24" height="3" rx="1.5" fill="#C6F432" transform="rotate(-8 26 16)"/></svg>`;
 
   // ---------- TELA: acesso ----------
+  function aparelhoId() {
+    var k = 'xzero30d_aparelho', v = null;
+    try { v = localStorage.getItem(k); } catch (e) {}
+    if (!v) { v = Date.now().toString(36) + Math.random().toString(36).slice(2, 10); try { localStorage.setItem(k, v); } catch (e) {} }
+    return v;
+  }
   function Acesso(props) {
-    var _c = useState(''), cod = _c[0], setCod = _c[1];
+    var q0 = ''; try { q0 = new URLSearchParams(location.search).get('c') || ''; } catch (e) {}
+    var _c = useState(q0), cod = _c[0], setCod = _c[1];
     var _e = useState(''), err = _e[0], setErr = _e[1];
-    function entrar() { if (CONFIG.CODIGOS.some(function (c) { return c.toUpperCase() === cod.trim().toUpperCase(); })) props.ok(); else setErr('Código não encontrado. Confira no e-mail da compra.'); }
+    var _b = useState(false), busy = _b[0], setBusy = _b[1];
+    var MSG = { invalido: 'Código não encontrado. Confira a mensagem da compra (formato XZ-XXXX-XXXX-XXXX).', limite: 'Este código já está ativo em 2 aparelhos. Fale comigo no WhatsApp que eu resolvo.', ocupado: 'Tente de novo em alguns segundos.', pedido: 'Digite o seu código.', rede: 'Sem internet. Conecte para ativar: é só na primeira vez, depois o app funciona offline.' };
+    function entrar(valor) {
+      var c = String(valor == null ? cod : valor).trim();
+      if (!c) { setErr(MSG.pedido); return; }
+      setBusy(true); setErr('');
+      fetch(CONFIG.ATIVAR, { method: 'POST', headers: { 'content-type': 'application/json' }, body: JSON.stringify({ codigo: c, aparelho: aparelhoId() }) })
+        .then(function (r) { return r.json(); })
+        .then(function (d) { setBusy(false); if (d && d.ok) props.ok(c.toUpperCase()); else setErr(MSG[(d && d.motivo) || 'invalido'] || MSG.invalido); })
+        .catch(function () { setBusy(false); setErr(MSG.rede); });
+    }
+    useEffect(function () { if (q0) entrar(q0); }, []);
     return html`<div className="tela centro">
       <${Logo} cls="grande"/>
       <p className="sub">Postura alinhada e glúteo forte em 30 dias.<br/>Em casa ou na academia.</p>
       <${Boneco} ex="ponte" cls="hero"/>
       <div className="card">
-        <label className="lbl">Código de acesso</label>
-        <input className="inp" value=${cod} placeholder="Ex.: XZERO30" autoCapitalize="characters" onInput=${function (e) { setCod(e.target.value); setErr(''); }} onKeyDown=${function (e) { if (e.key === 'Enter') entrar(); }}/>
+        <label className="lbl">Seu código de acesso</label>
+        <input className="inp" value=${cod} placeholder="XZ-XXXX-XXXX-XXXX" autoCapitalize="characters" autoComplete="off" spellCheck=${false} onInput=${function (e) { setCod(e.target.value); setErr(''); }} onKeyDown=${function (e) { if (e.key === 'Enter') entrar(); }}/>
         ${err && html`<p className="erro">${err}</p>`}
-        <button className="btn" onClick=${entrar}>Entrar</button>
-        <p className="mini">O código chega no seu e-mail logo depois da compra.<br/>Problema? <a href=${'https://wa.me/' + CONFIG.WHATS} target="_blank" rel="noopener">Fale no WhatsApp</a></p>
+        <button className="btn" disabled=${busy} onClick=${function () { entrar(); }}>${busy ? 'Ativando...' : 'Entrar'}</button>
+        <p className="mini">Seu código pessoal chega no WhatsApp ou no e-mail depois da compra. Ele vale para até 2 aparelhos seus.<br/>Problema? <a href=${'https://wa.me/' + CONFIG.WHATS} target="_blank" rel="noopener">Fale no WhatsApp</a></p>
       </div>
     </div>`;
+  }
+
+  // ---------- Mapa do corpo (semáforo) ----------
+  function MapaCorpo(props) {
+    var regs = window.XZMapa.regioes(props.cores, props.dor);
+    var testadas = regs.filter(function (r) { return r.cor; }).length;
+    return html`<div className="mapa">
+      <div className="mapa-svg" dangerouslySetInnerHTML=${{ __html: window.XZMapa.svg(regs) }}></div>
+      <div className="mapa-lista">
+        ${regs.map(function (r) { return html`<div className="mapa-linha" key=${r.k}><span>${r.n}${r.dor ? html` <em className="mapa-dor">dor</em>` : ''}</span>${r.cor ? html`<${Semaforo} cor=${r.cor}/>` : html`<span className="mini">não testado</span>`}</div>`; })}
+        ${props.rodape !== false && testadas > 0 && html`<p className="mini">${props.rodape || 'Vermelho é onde o treino começa: o app destrava primeiro.'}</p>`}
+      </div>
+    </div>`;
+  }
+  function MapaAntesDepois(props) {
+    var ini = props.ini, fim = props.fim;
+    function mini(reg, t) { return html`<div className="ad-col"><p className="eyebrow">${t}</p><div className="mapa-svg" dangerouslySetInnerHTML=${{ __html: window.XZMapa.svg(window.XZMapa.regioes(reg.cores, props.dor)) }}></div></div>`; }
+    return html`<div className="mapa-ad">${mini(ini, 'DIA 1')}<span className="seta">→</span>${mini(fim, 'DIA 30')}</div>`;
   }
 
   // ---------- TELA: boas-vindas (triagem) ----------
@@ -585,6 +621,7 @@
     return html`<div className="tela">
       <p className="eyebrow">${props.final ? 'ANTES × DEPOIS' : 'SEU PONTO DE PARTIDA'}</p>
       <h1 className="h1">${props.final ? html`Olha o que<br/><span className="laranja">30 dias fizeram.</span>` : html`Pronto, ${st.nome}.<br/><span className="laranja">Seu plano está montado.</span>`}</h1>
+      <div className="card mapa-card">${props.final && fim ? html`<${MapaAntesDepois} ini=${ini} fim=${fim} dor=${st.dor}/>` : html`<${MapaCorpo} cores=${ini.cores} dor=${st.dor}/>`}</div>
       <div className="card lista-sema">
         ${lista.map(function (t) {
           var a = ini && ini.cores[t.id], b = fim && fim.cores[t.id];
@@ -857,6 +894,7 @@
     var feitoHoje = !!datasFeitas(st)[hojeISO()];
     return html`<div className="aba">
       <${Cabecalho} st=${st}/>
+      ${st.teste && st.teste.ini && html`<div className="card mapa-card"><p className="eyebrow">SEU MAPA DO CORPO</p><${MapaCorpo} cores=${st.teste.ini.cores} dor=${st.dor}/></div>`}
       <blockquote className="frase">“${D.FRASES[n % D.FRASES.length]}”</blockquote>
       ${feitoHoje && html`<div className="aviso-ok">✓ Você já treinou hoje. Pode adiantar o próximo dia ou voltar amanhã.</div>`}
       <div className="card hero-card" style=${{ borderColor: sem.cor + '55' }}>
@@ -1039,6 +1077,7 @@
       <div className="card"><p className="eyebrow">CONQUISTAS · ${Object.keys(st.conq).length}/${CONQ.length}</p>
         <div className="conqs">${CONQ.map(function (q) { var on = !!st.conq[q[0]]; return html`<div key=${q[0]} className=${'conq' + (on ? ' on' : '')}><span>${on ? q[1] : '🔒'}</span><b>${q[2]}</b><small>${q[3]}</small></div>`; })}</div></div>
       ${st.teste.ini && html`<div className="card"><p className="eyebrow">ONDE SEU CORPO TRAVA</p>
+        ${st.teste.fim ? html`<${MapaAntesDepois} ini=${st.teste.ini} fim=${st.teste.fim} dor=${st.dor}/>` : html`<${MapaCorpo} cores=${st.teste.ini.cores} dor=${st.dor} rodape=${false}/>`}
         ${TESTES.filter(function (x) { return st.teste.ini.cores[x.id]; }).map(function (x) { return html`<div className="linha-sema" key=${x.id}><span>${x.titulo}</span><span className="antes-depois"><${Semaforo} cor=${st.teste.ini.cores[x.id]}/>${st.teste.fim && html`<span>→</span>`}${st.teste.fim && html`<${Semaforo} cor=${st.teste.fim.cores[x.id]}/>`}</span></div>`; })}
         <p className="mini">O reteste é liberado no dia 30.</p></div>`}
       <div className="card ajustes"><p className="eyebrow">AJUSTES</p>
@@ -1061,7 +1100,6 @@
   function App() {
     var _s = useState(function () {
       var s = carregar() || novoEstado();
-      try { var q = new URLSearchParams(location.search).get('c'); if (q && CONFIG.CODIGOS.some(function (c) { return c.toUpperCase() === q.toUpperCase(); })) s.acesso = true; } catch (e) {}
       return s;
     }), st = _s[0], setSt = _s[1];
     var _t = useState('hoje'), aba = _t[0], setAba = _t[1];
@@ -1077,7 +1115,7 @@
     function addMedida(m) { setSt(function (p) { var n = Object.assign({}, p, { medidas: (p.medidas || []).concat([m]) }); n.conq = checarConquistas(n).conq; return n; }); }
     function topo() { window.scrollTo(0, 0); }
 
-    if (!st.acesso) return html`<${Acesso} ok=${function () { set({ acesso: true }); }}/>`;
+    if (!st.acesso) return html`<${Acesso} ok=${function (c) { set({ acesso: true, codigo: c }); try { history.replaceState(null, '', location.pathname); } catch (e) {} }}/>`;
     if (!st.nome || !st.objetivo || !st.local || !st.idade || editar) return html`<${BoasVindas} st=${st} ok=${function (d) { set(d); setEditar(false); topo(); }}/>`;
     function salvarTeste(res, final) {
       var a = avaliar(res, st), reg = { res: res, cores: a.cores, prio: a.prio, nivel: a.nivel, niveis: a.niveis, dor: a.dor, potencia: a.potencia, potNivel: a.potNivel, modo: modo && modo.modoTeste, data: hojeISO() };

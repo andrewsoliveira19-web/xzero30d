@@ -210,3 +210,17 @@ a{color:var(--br2)}
 .ex-linha.atual{outline:1.5px solid var(--br)}
 .inp.hora{width:120px;padding:8px 10px;font-size:16px}
 .tabbar button span{font-size:10.5px}
+/* Mapa do corpo */
+.mapa{display:grid;grid-template-columns:112px 1fr;gap:14px;align-items:center}
+.mapa-svg{line-height:0}.mapa-svg svg{width:100%;height:auto;display:block}
+.mapa-lista{display:flex;flex-direction:column;gap:7px;min-width:0}
+.mapa-linha{display:flex;justify-content:space-between;align-items:center;gap:8px;font-size:14px;font-weight:600}
+.mapa-linha .sema{font-size:11.5px;padding:2px 8px}
+.mapa-dor{font-style:normal;font-size:10.5px;font-weight:800;color:#FF4D4D;border:1px dashed #FF4D4D88;border-radius:99px;padding:0 6px;margin-left:4px}
+.mapa-card .eyebrow{margin-bottom:10px}
+.mapa-ad{display:grid;grid-template-columns:1fr auto 1fr;gap:8px;align-items:center;text-align:center}
+.mapa-ad .ad-col .mapa-svg{max-width:120px;margin:0 auto}
+.mapa-ad .seta{font-family:var(--fd);font-size:30px;color:var(--li)}
+@keyframes xzPulsa{0%,100%{opacity:.15}50%{opacity:.5}}
+.xz-pulsa{animation:xzPulsa 1.6s ease-in-out infinite}
+@media (prefers-reduced-motion:reduce){.xz-pulsa{animation:none}}

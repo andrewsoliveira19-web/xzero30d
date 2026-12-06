@@ -131,3 +131,48 @@
   root.XZRig = { svg: svg, figure: figure, poseAt: poseAt };
   if (typeof module !== 'undefined') module.exports = root.XZRig;
 })(typeof window !== 'undefined' ? window : globalThis);
+
+/* Mapa do corpo com semáforo — usado no app e na página de vendas */
+(function (root) {
+  var COR = { verde: '#3DDC97', amarelo: '#FFC53D', vermelho: '#FF4D4D' };
+  var ORD = { vermelho: 0, amarelo: 1, verde: 2 };
+  var REG = [
+    { k: 'ombros', n: 'Ombros', t: ['ombro', 'flexoes'], dor: 'ombro', p: [[63, 78], [137, 78]] },
+    { k: 'coluna', n: 'Meio das costas', t: ['toracica'], p: [[100, 100]] },
+    { k: 'core', n: 'Core e lombar', t: ['prancha', 'plateral'], dor: 'lombar', p: [[100, 140]] },
+    { k: 'quadril', n: 'Quadril e glúteo', t: ['thomas', 'aslr', 'unipodal'], p: [[80, 172], [120, 172]] },
+    { k: 'joelhos', n: 'Joelhos', t: ['agach', 'stepdown', 'sentar'], dor: 'joelho', p: [[84, 236], [116, 236]] },
+    { k: 'tornozelos', n: 'Tornozelos', t: ['tornozelo'], p: [[86, 296], [114, 296]] }
+  ];
+  // cores: { idTeste: 'verde'|'amarelo'|'vermelho' }, dor: ['joelho', ...]
+  function regioes(cores, dor) {
+    cores = cores || {}; dor = dor || [];
+    return REG.map(function (r) {
+      var c = null;
+      r.t.forEach(function (id) { var x = cores[id]; if (x && (c === null || ORD[x] < ORD[c])) c = x; });
+      return { k: r.k, n: r.n, p: r.p, cor: c, dor: !!(r.dor && dor.indexOf(r.dor) >= 0) };
+    });
+  }
+  var CORPO = '<g fill="#232329" stroke="#3a3a44" stroke-width="1.5" stroke-linejoin="round">' +
+    '<circle cx="100" cy="30" r="17"/>' +
+    '<path d="M92 46h16v10H92z"/>' +
+    '<path d="M70 62c8-7 52-7 60 0l6 14c2 10-3 22-6 30l-2 46c2 8 6 14 6 22l-34 4-34-4c0-8 4-14 6-22l-2-46c-3-8-8-20-6-30z"/>' +
+    '<path d="M64 66c-8 4-12 12-13 22l-6 44c-1 10-2 20-1 30l8 1c2-10 4-20 6-29l9-38z"/>' +
+    '<path d="M136 66c8 4 12 12 13 22l6 44c1 10 2 20 1 30l-8 1c-2-10-4-20-6-29l-9-38z"/>' +
+    '<path d="M66 176c-3 18-2 40 2 58 2 14 2 30 4 46l4 18h18l-2-18c0-18 2-36 3-52l5-46z"/>' +
+    '<path d="M134 176c3 18 2 40-2 58-2 14-2 30-4 46l-4 18h-18l2-18c0-18-2-36-3-52l-5-46z"/>' +
+    '</g>';
+  function svg(regs, opt) {
+    opt = opt || {};
+    var dots = regs.map(function (r) {
+      var c = r.cor ? COR[r.cor] : '#55555e';
+      return r.p.map(function (pt) {
+        return (r.cor === 'vermelho' ? '<circle class="xz-pulsa" cx="' + pt[0] + '" cy="' + pt[1] + '" r="13" fill="' + c + '" opacity=".35"/>' : '') +
+          '<circle cx="' + pt[0] + '" cy="' + pt[1] + '" r="' + (r.cor ? 8 : 6) + '" fill="' + c + '" stroke="#0B0B0D" stroke-width="2.5"/>' +
+          (r.dor ? '<circle cx="' + pt[0] + '" cy="' + pt[1] + '" r="12" fill="none" stroke="#FF4D4D" stroke-width="1.5" stroke-dasharray="3 3"/>' : '');
+      }).join('');
+    }).join('');
+    return '<svg viewBox="30 4 140 312" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="' + (opt.label || 'Mapa do corpo com as cores dos testes') + '">' + CORPO + dots + '</svg>';
+  }
+  root.XZMapa = { regioes: regioes, svg: svg, COR: COR, ROT: { verde: 'Livre', amarelo: 'Atenção', vermelho: 'Travado' } };
+})(typeof window !== 'undefined' ? window : globalThis);
